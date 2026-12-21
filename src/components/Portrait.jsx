@@ -1,0 +1,2 @@
+import {TN} from "../lib";
+export const Portrait=({bg,k})=>(<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMax slice" className="pt" aria-hidden="true"><rect width="200" height="240" fill={bg}/><circle cx={55+k*14} cy="70" r="46" fill="#ffffff59"/><path d="M20 240c0-60 35-85 80-85s80 25 80 85z" fill="#F7F1E8"/><path d="M82 160c0 40 36 40 36 0" fill="none" stroke="#25232A" strokeWidth="5"/><circle cx="100" cy="112" r="34" fill={TN[k%4]}/><path d={k%2?"M64 110c-6-50 78-50 72 0c-12-24-60-24-72 0z":"M62 122c-10-62 86-62 76 0c-6-28-70-28-76 0z"} fill="#29143F"/></svg>);

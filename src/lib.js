@@ -1,0 +1,13 @@
+export const DOCS=[{id:1,n:"د. ليلى الحداد",s:"القلب والأوعية",e:14,r:4.9,t:0,k:0},{id:2,n:"د. يوسف المصري",s:"طب الأطفال",e:9,r:4.8,t:1,k:1},{id:3,n:"د. سارة النجار",s:"الجلدية",e:11,r:4.7,t:2,k:2},{id:4,n:"د. عمر قاسم",s:"العظام والمفاصل",e:17,r:4.9,t:3,k:3},{id:5,n:"د. هالة الخطيب",s:"النساء والولادة",e:12,r:4.8,t:0,k:4},{id:6,n:"د. كريم شاهين",s:"طب الأسنان",e:8,r:4.6,t:1,k:5}];
+export const SP=["الكل",...new Set(DOCS.map(d=>d.s))],PB=["#8C78E8","#C7F36B","#FFB89E","#C7F36B"],TN=["#E8B79B","#C98B6B","#F2C9AE","#9A6548"];
+export const SL=["09:00","10:00","11:00","12:30","14:00","15:30","17:00","18:30"],LS="medibook.appts";
+export const fmt=(d,o)=>new Intl.DateTimeFormat("ar-u-nu-latn",o).format(d);
+export const dk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+export const day=i=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);return d};
+export const dl=i=>i===0?"اليوم":i===1?"غدًا":fmt(day(i),{weekday:"long"});
+export const tl=t=>{const[H,M]=t.split(":").map(Number);return(H%12||12)+":"+String(M).padStart(2,"0")+(H<12?" ص":" م")};
+export const taken=(id,k,t,A)=>[...(k+t)].reduce((a,c)=>(a*31+c.charCodeAt(0))%1009,id)%4===0||A.some(a=>a.doc===id&&a.date===k&&a.time===t&&a.st!=="x");
+export const free=(id,i,A)=>{const k=dk(day(i));return SL.filter(t=>{const d=day(i),[H,M]=t.split(":");d.setHours(+H,+M);return d>new Date()&&!taken(id,k,t,A)})};
+export const nextFree=(id,A)=>{for(let i=0;i<14;i++){const f=free(id,i,A);if(f.length)return{i,t:f[0],n:f.length}}};
+export const load=()=>{try{return JSON.parse(localStorage.getItem(LS))||[]}catch(e){return[]}};
+export const save=a=>{try{localStorage.setItem(LS,JSON.stringify(a))}catch(e){}};
