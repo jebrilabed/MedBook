@@ -3,6 +3,12 @@ import {Routes,Route,Navigate,useLocation,useNavigate,useParams} from "react-rou
 import {DOCS,load,save} from "./lib";
 import {Home} from "./pages/Home";
 import {Docs} from "./pages/Doctors";
+import {Book} from "./pages/Book";
+
+const BookRoute=({A,add,nav})=>{
+  const {id}=useParams(), doc=DOCS.find(d=>d.id===+id);
+  return doc ? <Book key={id} doc={doc} A={A} add={add} nav={nav}/> : <Navigate to="/doctors" replace/>;
+};
 
 export default function App(){
   const loc=useLocation(), navigate=useNavigate();
@@ -26,6 +32,7 @@ export default function App(){
       <Routes>
         <Route path="/" element={<Home {...P}/>}/>
         <Route path="/doctors" element={<Docs {...P}/>}/>
+        <Route path="/book/:id" element={<BookRoute A={A} add={a=>setA(x=>[...x,a])} nav={nav}/>}/>
         <Route path="*" element={<Navigate to="/" replace/>}/>
       </Routes>
     </main>
