@@ -94,5 +94,69 @@ a.sl{text-decoration:none;color:var(--char);background:#fff}
 .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
 .sl.on:hover:not(:disabled){background:var(--lime)}.sl.on::before{content:"✓";margin-inline-end:6px}
 .sl small{display:block;font-size:12px;line-height:1.2}.sl.cur{flex-direction:column;gap:2px}
-@media(max-width:860px){.hero,.bw,.dw,.bnd{grid-template-columns:minmax(0,1fr)}.search{grid-template-columns:minmax(0,1fr);margin:-92px 4vw 0}.grid{grid-template-columns:minmax(0,1fr)}.dc,.dc.w,.dc.m,.sk{grid-column:auto;flex-direction:column;border-radius:12px 44px 12px 44px}.w .pt,.m .pt{width:100%;height:230px;min-height:0}.tk{position:static}.ap{grid-template-columns:auto minmax(0,1fr)}.ap .stt{justify-self:start}.ap .acts,.ap>span:last-child{grid-column:1/-1;justify-content:flex-start}.pfb{grid-template-columns:minmax(0,1fr)}.pfh{border-radius:40px 12px 40px 12px}.pfh .pt{height:260px;width:100%}.ap:nth-child(even),.nt.b{margin-inline-start:0}.steps li span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}nav{margin-inline-start:0;width:100%;overflow-x:auto}}
+
+@media(max-width:1100px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dc.w{grid-column:span 2;flex-direction:row}
+  .dc.m,.dc.n{grid-column:span 1;flex-direction:column;border-radius:12px 44px 12px 44px}
+  .m .pt{width:100%;height:230px;min-height:0}
+  .sk{grid-column:span 1}
+  .dw{grid-template-columns:minmax(0,1fr);gap:28px}
+  .ap:nth-child(even),.nt.b{margin-inline-start:0}
+  .nt.a{transform:none}
+}
+@media(max-width:860px){
+  .hero,.bw,.dw,.bnd,.pfb{grid-template-columns:minmax(0,1fr)}
+  .hero{padding:36px 5vw 116px;gap:24px}
+  .art{max-width:300px}
+  .search{grid-template-columns:minmax(0,1fr);margin:-76px 4vw 0;padding:18px;border-radius:32px 32px 32px 8px;transform:none;box-shadow:8px 8px 0 var(--lime),0 20px 40px #29143f35}
+  .sec{padding:56px 5vw 8px}
+  .hd{padding:36px 5vw 18px;gap:16px}
+  .bar{padding:0 5vw 20px;gap:8px}
+  .grid{grid-template-columns:minmax(0,1fr);padding:20px 5vw 30px;gap:18px}
+  .dc,.dc.w,.dc.m,.sk{grid-column:auto;flex-direction:column;border-radius:12px 36px 12px 36px}
+  .w .pt,.m .pt,.pt{width:100%;height:220px;min-height:0}
+  .db{padding:20px 22px 24px}
+  .bnd{margin:48px 4vw 0;padding:36px 24px;border-radius:36px 12px 36px 12px;gap:24px}
+  .bw{padding:28px 5vw 20px;gap:28px}
+  .tk{position:static;transform:none;border-radius:32px 32px 32px 10px}
+  .ap{grid-template-columns:auto minmax(0,1fr);gap:12px 16px;padding:16px;border-radius:24px}
+  .ap:hover{transform:none}
+  .ap .stt{justify-self:start;grid-column:2}
+  .ap .acts,.ap>span:last-child{grid-column:1/-1;justify-content:flex-start}
+  .cal{width:74px;padding:6px 0;border-radius:18px 18px 18px 4px}
+  .cal b{font-size:30px}
+  .pf{padding:28px 5vw 16px}
+  .pfh{flex-direction:column;align-items:stretch;gap:0;border-radius:36px 12px 36px 12px}
+  .pfh .pt{height:260px;width:100%}
+  .pfi{padding:22px 20px;flex:none}
+  .pfb{gap:20px}
+  .steps{margin-bottom:24px}
+  .steps li span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  nav{margin-inline-start:0;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  footer{border-radius:36px 36px 0 0;padding:28px 5vw calc(28px + env(safe-area-inset-bottom,0px));flex-direction:column;align-items:center;text-align:center;gap:6px}
+}
+@media(max-width:480px){
+  header{padding:12px 4vw;gap:10px 16px}
+  .logo{font-size:21px}
+  .logo i{width:26px;height:26px}
+  nav a{padding:6px 14px;font-size:15px}
+  .hero{padding:28px 4vw 100px}
+  .hero h1{font-size:clamp(34px,11vw,52px)}
+  .art{max-width:240px}
+  .search{margin:-64px 4vw 0;padding:16px}
+  .in{padding:11px 16px}
+  .btn{padding:10px 22px}
+  .ghost{padding:8px 16px}
+  .dy{width:80px;padding:10px 0;border-radius:20px}
+  .dy b{font-size:32px}
+  .slots,.chips{grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px}
+  .nt{padding:20px;border-radius:28px 28px 8px 28px}
+  .rv{padding:18px 20px;border-radius:22px}
+  .md{padding:24px;border-radius:28px 28px 28px 8px}
+  .ok{padding:44px 4vw 28px}
+  .burst{width:106px;height:106px}
+  @keyframes pop{from{transform:rotate(var(--a)) translateY(0) scale(0)}to{transform:rotate(var(--a)) translateY(-95px) scale(1)}}
+  .tst{font-size:15px;padding:8px 20px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
