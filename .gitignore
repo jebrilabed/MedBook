@@ -3,3 +3,4 @@ dist/
 .vite/
 .medbook-build-check/
 *.log
+__pycache__/

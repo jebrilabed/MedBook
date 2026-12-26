@@ -1,4 +1,4 @@
-# MedBook
+# ميدي بوك (MediBook)
 
 واجهة حجز مواعيد طبية بتصميم عربي RTL، مبنية بـ React وVite وReact Router.
 
